@@ -1,0 +1,20 @@
+# rust-toolchain.toml
+# ---------------------
+# Pins the Rust toolchain for everyone on this project.
+# The flake.nix reads this file automatically via rust-bin.fromRustupToolchainFile.
+# Commit this file — it is the single source of truth for the Rust version.
+
+[toolchain]
+channel    = "stable"           # "stable" | "beta" | "nightly" | "1.78.0"
+components = [
+  "rustfmt",                    # cargo fmt
+  "clippy",                     # cargo clippy
+  "rust-src",                   # rust-analyzer needs this
+  "rust-analyzer",              # LSP (also works if installed system-wide)
+]
+targets = [
+  "x86_64-unknown-linux-gnu",   # primary Linux target
+  # "aarch64-unknown-linux-gnu", # ARM Linux (Raspberry Pi, etc.)
+  # "wasm32-unknown-unknown",    # WebAssembly (if you ever target the web)
+]
+
