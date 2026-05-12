@@ -1,1 +1,11 @@
+# Nix / direnv
 .direnv/
+.envrc.cache
+
+# Rust / Cargo
+.cargo/
+target/
+
+# Nix results
+result
+result-*
